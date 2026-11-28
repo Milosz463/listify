@@ -22,6 +22,7 @@ import android.widget.SearchView;
 import android.widget.TextView;
 
 import com.example.listify.databinding.FragmentHomeBinding;
+import com.example.listify.placeholder.ShoppingListClass;
 
 import java.util.ArrayList;
 
@@ -30,7 +31,7 @@ public class HomeFragment extends Fragment {
     ImageView backgroundImageImageView;
     TextView hintTextView;
     ListView listViewOfShoppingList;
-    ArrayAdapter <String>arrayAdapter;
+    ArrayAdapter<String> arrayAdapter;
     ListsViewModel listsViewModel;
     ProductsClass productsClass;
 
@@ -53,7 +54,7 @@ public class HomeFragment extends Fragment {
         listsViewModel = new ViewModelProvider(requireActivity())
                 .get(ListsViewModel.class);
 
-        arrayAdapter=new ArrayAdapter<>(requireContext(), android.R.layout.simple_list_item_1,listsViewModel.getNamesOfLists());
+        arrayAdapter=new ArrayAdapter<>(requireContext(), android.R.layout.simple_list_item_1,listsViewModel.ListOfListsNames());
         listViewOfShoppingList.setAdapter(arrayAdapter);
 
         if(getArguments()!=null){
@@ -73,7 +74,7 @@ public class HomeFragment extends Fragment {
                     @Override
                     public boolean onQueryTextChange(String s) {
                         ArrayList<String>filteredLists=new ArrayList<>();
-                        for(String list:listsViewModel.getNamesOfLists())
+                        for(String list:listsViewModel.ListOfListsNames())
                             if(list.toLowerCase().contains(s.toLowerCase())){
                                 filteredLists.add(list);
                             }
@@ -92,8 +93,11 @@ public class HomeFragment extends Fragment {
                 new AdapterView.OnItemClickListener() {
                     @Override
                     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+
+                        ShoppingListClass selectedList=listsViewModel.getNamesOfLists().get(position);
+
                         Bundle bundle=new Bundle();
-                        bundle.putSerializable("products",productsClass);
+                        bundle.putSerializable("shoppingList",selectedList);
 
                         Navigation.findNavController(view).navigate(
                                 R.id.action_homeFragment_to_fragmentListItems,

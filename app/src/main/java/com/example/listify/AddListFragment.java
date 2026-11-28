@@ -16,6 +16,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
 
+import com.example.listify.placeholder.ShoppingListClass;
+
 import java.util.ArrayList;
 
 public class AddListFragment extends Fragment {
@@ -101,16 +103,17 @@ public class AddListFragment extends Fragment {
 
                 if (!name.isEmpty()) {
 
-                    listsViewModel.addList(name);
+                    ShoppingListClass shoppingListClass=new ShoppingListClass(name);
 
-                    ProductsClass productsClass = new ProductsClass();
 
                     for (String product : arrayListProducts) {
-                        productsClass.addProduct(product);
+                        shoppingListClass.addProduct(product);
                     }
 
+                    listsViewModel.addList(shoppingListClass);
+
                     Bundle bundle = new Bundle();
-                    bundle.putSerializable("products", productsClass);
+                    bundle.putSerializable("shoppingList", shoppingListClass);
 
                     Navigation.findNavController(v).navigate(
                             R.id.action_addListFragment_to_homeFragment,

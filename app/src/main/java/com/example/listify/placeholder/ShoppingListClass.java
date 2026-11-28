@@ -4,20 +4,23 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 public class ShoppingListClass implements Serializable {
-    String name;
-    ArrayList<String>products=new ArrayList<>();
+        private String name;
+        private ArrayList<String> products;
 
-    public ShoppingListClass(String name) {
-        this.name = name;
-        this.products = products;
-    }
+        public ShoppingListClass(String name) {
+            this.name = name;
+            this.products = new ArrayList<>();
+        }
+
 
     public void removeProduct(int i){
         products.remove(i);
     }
-public void addProduct(String product){
+
+    public void addProduct(String product){
         products.add(product);
 }
+
     public String getName() {
         return name;
     }

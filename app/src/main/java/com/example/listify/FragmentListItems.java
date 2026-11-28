@@ -13,11 +13,14 @@ import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.util.Log;
 
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.navigation.Navigation;
+
+import com.example.listify.placeholder.ShoppingListClass;
 
 import java.util.ArrayList;
 
@@ -25,7 +28,7 @@ public class FragmentListItems extends Fragment {
     Button buttonGoBack;
     ListView listViewProducts;
     ArrayAdapter<String> arrayAdapter;
-    ProductsClass productsClass;
+    ShoppingListClass shoppingListClass;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -37,9 +40,9 @@ public class FragmentListItems extends Fragment {
         listViewProducts=view.findViewById(R.id.listViewProducts);
 
         if(getArguments()!=null){
-            productsClass=(ProductsClass) getArguments().getSerializable("products");
+            shoppingListClass=(ShoppingListClass) getArguments().getSerializable("shoppingList");
         }
-        arrayAdapter=new ArrayAdapter<>(requireContext(), android.R.layout.simple_list_item_1,productsClass.getListOfProducts());
+        arrayAdapter=new ArrayAdapter<>(requireContext(), android.R.layout.simple_list_item_1,shoppingListClass.getProducts());
         listViewProducts.setAdapter(arrayAdapter);
 
         buttonGoBack.setOnClickListener(
@@ -80,7 +83,7 @@ public class FragmentListItems extends Fragment {
                 new AdapterView.OnItemLongClickListener() {
                     @Override
                     public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-                        productsClass.removeProduct(position);
+                        shoppingListClass.removeProduct(position);
                         arrayAdapter.notifyDataSetChanged();
                         return true;
                     }

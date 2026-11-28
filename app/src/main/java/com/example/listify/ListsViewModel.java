@@ -2,17 +2,26 @@ package com.example.listify;
 
 import androidx.lifecycle.ViewModel;
 
+import com.example.listify.placeholder.ShoppingListClass;
+
 import java.util.ArrayList;
 
 public class ListsViewModel extends ViewModel {
 
-    private ArrayList<String> namesOfLists = new ArrayList<>();
+    private ArrayList<ShoppingListClass> namesOfLists = new ArrayList<>();
 
-    public ArrayList<String> getNamesOfLists() {
+    public ArrayList<ShoppingListClass> getNamesOfLists() {
         return namesOfLists;
     }
 
-    public void addList(String name) {
-        namesOfLists.add(name);
+    public ArrayList<String> ListOfListsNames(){
+        ArrayList<String>listsNames=new ArrayList<>();
+        for(ShoppingListClass shoppingListClass:namesOfLists)
+        listsNames.add(shoppingListClass.getName());
+        return listsNames;
+    }
+
+    public void addList(ShoppingListClass list) {
+        namesOfLists.add(list);
     }
 }
